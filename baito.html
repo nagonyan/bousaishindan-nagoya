@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>診断結果：アルバイト先</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="diag-container">
+    <div id="q2-baito" class="diag-question open">
+        <h2>Q2.【アルバイト先】どんな職種？</h2>
+        <div class="diag-btn-grid">
+            <button class="diag-btn" onclick="showSection('res-baito-food')">飲食店・カフェ</button>
+            <button class="diag-btn" onclick="showSection('res-baito-retail')">コンビニ・スーパー・書店</button>
+            <button class="diag-btn" onclick="showSection('res-baito-office')">オフィス・塾</button>
+        </div>
+    </div>
+    <div id="res-baito-food" class="diag-result">
+        <h3>🏢 飲食店でのアクション</h3>
+        <div class="diag-result-box"><ul><li><strong>最優先：</strong> 丈夫な<strong>テーブルの下に隠れる</strong>。火や熱湯、割れる食器から身を守るのが第一。</li><li><strong>注意点：</strong> 自分の身を守ることが最優先。無理にお客様を誘導しようとせず、まずは自分が安全な場所に。</li><li><strong>思考のヒント：</strong> 身を守った後、次にすべきことは？ガス栓を閉める？お客様の避難誘導？パニックにならないためのシミュレーションが重要。</li></ul></div>
+        <button class="restart-btn" onclick="restart()">最初のページに戻る</button>
+    </div>
+    <div id="res-baito-retail" class="diag-result">
+        <h3>🏢 コンビニ・スーパーでのアクション</h3>
+        <div class="diag-result-box"><ul><li><strong>最優先：</strong> <strong>商品棚からすぐに離れ</strong>、通路の中央でしゃがみ、買い物カゴなどで頭を守る。</li><li><strong>注意点：</strong> ガラス製の扉や飲料コーナーは特に危険。倒れてくる商品で埋もれないよう、できるだけ広いスペースへ。</li><li><strong>思考のヒント：</strong> バックヤードの方が安全？出入口はガラス張りで危険？その店の「安全地帯」はどこか、普段から意識してみよう。</li></ul></div>
+        <button class="restart-btn" onclick="restart()">最初のページに戻る</button>
+    </div>
+    <div id="res-baito-office" class="diag-result">
+        <h3>🏢 オフィス・塾でのアクション</h3>
+        <div class="diag-result-box"><ul><li><strong>最優先：</strong> 頑丈な<strong>机の下に隠れ、脚をしっかり持つ</strong>。</li><li><strong>注意点：</strong> コピー機や本棚、ロッカーなど、固定されていない什器は倒れる・動く凶器になる。絶対に近づかない。</li><li><strong>思考のヒント：</strong> もし指導中だったら、生徒をどう守る？まず自分の安全を確保し、「机の下へ！」と大きな声で指示することが最初の役割。</li></ul></div>
+        <button class="restart-btn" onclick="restart()">最初のページに戻る</button>
+    </div>
+</div>
+<script>
+    function showSection(sectionId) { document.querySelectorAll('.diag-question, .diag-result').forEach(s => s.classList.remove('open')); document.getElementById(sectionId).classList.add('open'); }
+    function restart() { window.location.href = 'index.html'; }
+</script>
+</body>
+</html>

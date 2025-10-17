@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>診断結果：大学</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="diag-container">
+    <div id="q2-univ" class="diag-question open">
+        <h2>Q2.【大学】キャンパスのどこにいる？</h2>
+        <div class="diag-btn-grid">
+            <button class="diag-btn" onclick="showSection('res-univ-class')">教室・講義室</button>
+            <button class="diag-btn" onclick="showSection('res-univ-lib')">図書館</button>
+            <button class="diag-btn" onclick="showSection('res-univ-cafe')">食堂・生協</button>
+        </div>
+    </div>
+    <div id="res-univ-class" class="diag-result">
+        <h3>🎓 教室・講義室でのアクション</h3>
+        <div class="diag-result-box"><ul><li><strong>最優先：</strong> <strong>机の下に潜り込み、脚をしっかり握る</strong>。頭をカバンなどで保護する。</li><li><strong>注意点：</strong> <strong>慌てて出口に殺到しない</strong>。落下物（プロジェクターや照明）に注意し、揺れが収まるまで待つ。</li><li><strong>名古屋メモ：</strong> 大学の建物は耐震性が高い場合が多い。パニックによる二次災害が最も危険。冷静に、教員の指示を待つ。</li></ul></div>
+        <button class="restart-btn" onclick="restart()">最初のページに戻る</button>
+    </div>
+    <div id="res-univ-lib" class="diag-result">
+        <h3>🎓 図書館でのアクション</h3>
+        <div class="diag-result-box"><ul><li><strong>最優先：</strong> <strong>巨大な本棚から一刻も早く離れる！</strong> 通路の中央や、柱の近くで姿勢を低くする。</li><li><strong>注意点：</strong> 図書館は最も危険な場所の一つ。本が凶器となって降り注いでくる。机の下は最終手段と考え、まずは本棚から離れることを意識。</li><li><strong>思考のヒント：</strong> 大学で最も危険な場所はどこだろう？図書館、実験室など、危険を事前に把握しておくことが命を守る。</li></ul></div>
+        <button class="restart-btn" onclick="restart()">最初のページに戻る</button>
+    </div>
+    <div id="res-univ-cafe" class="diag-result">
+        <h3>🎓 食堂・生協でのアクション</h3>
+        <div class="diag-result-box"><ul><li><strong>最優先：</strong> <strong>テーブルの下に隠れる</strong>。柱の近くなど、構造的に強い場所がより安全。</li><li><strong>注意点：</strong> ガラスや食器の破片、厨房から飛んでくるものに注意。天井の照明や装飾の真下は避ける。</li><li><strong>思考のヒント：</strong> 多くの人が集まる場所では、群集心理が働く。誰か一人がパニックになると連鎖する。自分が冷静でいることが、周りを助ける第一歩。</li></ul></div>
+        <button class="restart-btn" onclick="restart()">最初のページに戻る</button>
+    </div>
+</div>
+<script>
+    function showSection(sectionId) { document.querySelectorAll('.diag-question, .diag-result').forEach(s => s.classList.remove('open')); document.getElementById(sectionId).classList.add('open'); }
+    function restart() { window.location.href = 'index.html'; }
+</script>
+</body>
+</html>
