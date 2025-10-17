@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>診断結果：地下</title>
+    <style>/* CSSはhome.htmlと同じ */
+        body { font-family: 'Helvetica Neue', 'Arial', 'Hiragino Sans', 'Meiryo', sans-serif; background-color: #f4f4f9; color: #333; line-height: 1.6; }
+        .diag-container { max-width: 700px; margin: 20px auto; padding: 25px; background-color: #fff; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); border: 1px solid #ddd; text-align: center; }
+        .diag-question, .diag-result { display: none; }
+        #q2-underground { display: block; }
+        h2 { color: #0056b3; border-bottom: 2px solid #0056b3; padding-bottom: 10px; margin-bottom: 20px; }
+        h3 { color: #d9534f; font-size: 1.5em; margin-top: 15px; }
+        .diag-btn-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 20px; }
+        .diag-btn { display: block; width: 100%; padding: 15px 10px; font-size: 1.1em; font-weight: bold; color: #fff; background-color: #007bff; border: none; border-radius: 8px; cursor: pointer; transition: background-color 0.3s, transform 0.2s; text-align: center; }
+        .diag-btn:hover { background-color: #0056b3; transform: translateY(-2px); }
+        .diag-result-box { margin-top: 20px; padding: 20px; background-color: #fffaf0; border: 2px solid #d9534f; border-radius: 8px; text-align: left; }
+        .diag-result-box ul { padding-left: 20px; margin: 0; } .diag-result-box li { margin-bottom: 10px; }
+        .restart-btn { margin-top: 25px; padding: 12px 25px; font-size: 1.1em; font-weight: bold; color: #fff; background-color: #5cb85c; border: none; border-radius: 8px; cursor: pointer; transition: background-color 0.3s; }
+        .restart-btn:hover { background-color: #449d44; } strong { color: #d9534f; }
+    </style>
+</head>
+<body>
+<div class="diag-container">
+    <div id="q2-underground" class="diag-question">
+        <h2>Q2.【地下】どこにいる？</h2>
+        <div class="diag-btn-grid">
+            <button class="diag-btn" onclick="showSection('res-under-mall')">サカエチカ・名駅などの地下街</button>
+            <button class="diag-btn" onclick="showSection('res-under-station')">地下鉄のホーム・電車内</button>
+        </div>
+    </div>
+    <div id="res-under-mall" class="diag-result">
+        <h3>🚇 地下街でのアクション</h3>
+        <div class="diag-result-box"><ul><li><strong>最優先：</strong> <strong>その場でしゃがみ、頭を守る</strong>。地下街は比較的揺れに強い構造。</li><li><strong>注意点：</strong> 最大の敵は<strong>停電とパニック</strong>。慌てて地上への階段に殺到すると将棋倒しの危険がある。壁際に寄り、冷静に放送を待つ。</li><li><strong>名古屋メモ：</strong> サカエチカや名駅地下街は広大。停電すると方向感覚を失う。非常口の場所を普段から意識しておくことが重要。</li></ul></div>
+        <button class="restart-btn" onclick="restart()">最初のページに戻る</button>
+    </div>
+    <div id="res-under-station" class="diag-result">
+        <h3>🚇 地下鉄でのアクション</h3>
+        <div class="diag-result-box"><ul><li><strong>最優先：</strong> <strong>【ホーム】</strong>柱のそばでしゃがむ。<strong>絶対に線路に下りない</strong>。<strong>【車内】</strong>手すりやつり革にしっかり掴まり、姿勢を低くする。</li><li><strong>注意点：</strong> 電車は緊急停止する。勝手にドアを開けて外に出るのは最も危険。乗務員の指示を冷静に待つ。</li><li><strong>思考のヒント：</strong> 災害時、最も信頼できる情報は何か？デマに惑わされず、公式な指示（乗務員、駅員、防災無線）に従うことが生存率を上げる。</li></ul></div>
+        <button class="restart-btn" onclick="restart()">最初のページに戻る</button>
+    </div>
+</div>
+<script>
+    function showSection(sectionId) { document.querySelectorAll('.diag-question, .diag-result').forEach(s => s.style.display = 'none'); document.getElementById(sectionId).style.display = 'block'; }
+    function restart() { window.location.href = 'index.html'; }
+</script>
+</body>
+</html>
